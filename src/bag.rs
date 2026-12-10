@@ -67,6 +67,9 @@ pub(crate) fn add(alert: BaggedAlert) -> laravel::Result<()> {
         return Err(AlertsError::PushingOutsideRequest.into());
     }
 
+    #[cfg(feature = "testing")]
+    crate::testing::record(&alert);
+
     let mut alerts = all();
 
     if let Some(key) = &alert.persistence_key {

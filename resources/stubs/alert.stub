@@ -1,0 +1,14 @@
+use laracrust_alerts::Alert;
+use serde::Serialize;
+
+/// The `{{ name }}` alert.
+#[derive(Debug, Clone, Serialize)]
+pub struct {{ class }} {
+    /// Text shown to the user.
+    pub message: String,
+}
+
+impl Alert for {{ class }} {
+    const NAME: &'static str = "{{ name }}";
+    const VIEW: &'static str = "{{ view }}";
+}

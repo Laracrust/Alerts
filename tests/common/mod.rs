@@ -2,13 +2,17 @@
 
 #![allow(dead_code)]
 
-use laracrust_alerts::{AddAlertsToJson, Alert, AlertsConfig, AlertsServiceProvider, bag, render};
+use laracrust_alerts::{
+    AddAlertsToJson, Alert, AlertChannel, AlertsConfig, AlertsServiceProvider, BaggedAlert, bag,
+    render,
+};
 use laravel::Application;
 use laravel::context;
 use laravel::foundation::ApplicationBuilder;
 use laravel::http::{
     IntoResponse, Json, Middleware, Next, Redirect, Request, Response, StatusCode,
 };
+use laravel::notification::{self, Receives};
 
 /// A fixture alert that renders a text message.
 #[derive(serde::Serialize)]
@@ -70,6 +74,26 @@ impl Alert for Tip {
     const VIEW: &'static str = "fixtures::tip";
 }
 
+/// A notifiable that receives its notifications as alerts.
+pub struct Reader;
+
+impl Receives<AlertChannel> for Reader {
+    fn route(&self) -> Option<()> {
+        Some(())
+    }
+}
+
+/// A notification that builds a success alert.
+pub struct Welcome;
+
+#[laravel::notification]
+impl Welcome {
+    #[via(AlertChannel)]
+    fn alert(&self, _reader: &Reader) -> laravel::Result<BaggedAlert> {
+        Success::new("Welcome.").into_bagged()
+    }
+}
+
 /// Inertia middleware of the test application, with every default.
 #[cfg(feature = "inertia")]
 pub struct TestInertia;
@@ -107,6 +131,13 @@ fn bag_json() -> Response {
 /// Pushes one alert.
 async fn push() -> laravel::Result<Response> {
     Success::new("Saved.").push()?;
+
+    Ok(bag_json())
+}
+
+/// Sends a notification through the alert channel and answers the bag as JSON.
+async fn notify() -> laravel::Result<Response> {
+    notification::to(&Reader).send(Welcome).await?;
 
     Ok(bag_json())
 }
@@ -340,6 +371,7 @@ pub fn configure() -> ApplicationBuilder {
                     });
 
                 route.get("/push", push);
+                route.get("/notify", notify);
                 route.get("/conditional", conditional);
                 route.get("/replace", replace);
                 route.get("/abandon", abandon);

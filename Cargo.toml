@@ -27,3 +27,7 @@ laravel-rust = { version = "0.3", default-features = false, features = ["minijin
 [[test]]
 name = "inertia"
 required-features = ["inertia"]
+
+[[test]]
+name = "fake"
+required-features = ["testing"]

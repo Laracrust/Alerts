@@ -21,13 +21,18 @@
 
 pub mod alert;
 pub mod bag;
+pub mod channel;
+mod command;
 pub mod config;
 pub mod error;
 pub mod http;
 pub mod provider;
 pub mod render;
+#[cfg(feature = "testing")]
+pub mod testing;
 
 pub use alert::{Alert, BaggedAlert};
+pub use channel::AlertChannel;
 pub use config::AlertsConfig;
 pub use error::AlertsError;
 #[cfg(feature = "inertia")]
