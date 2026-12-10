@@ -23,6 +23,7 @@ thiserror = "2"
 
 [dev-dependencies]
 laravel-rust = { version = "0.3", default-features = false, features = ["minijinja"] }
+laracrust-meta-testing = { version = "0.1", path = "../MetaTesting" }
 
 [[test]]
 name = "inertia"
