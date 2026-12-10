@@ -23,3 +23,7 @@ thiserror = "2"
 
 [dev-dependencies]
 laravel-rust = { version = "0.3", default-features = false, features = ["minijinja"] }
+
+[[test]]
+name = "inertia"
+required-features = ["inertia"]

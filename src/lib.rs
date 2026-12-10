@@ -23,7 +23,15 @@ pub mod alert;
 pub mod bag;
 pub mod config;
 pub mod error;
+pub mod http;
+pub mod provider;
+pub mod render;
 
 pub use alert::{Alert, BaggedAlert};
 pub use config::AlertsConfig;
 pub use error::AlertsError;
+#[cfg(feature = "inertia")]
+pub use http::AddAlertsToInertia;
+pub use http::{AddAlertsToJson, StoreAlertsInSession};
+pub use provider::AlertsServiceProvider;
+pub use render::render;
